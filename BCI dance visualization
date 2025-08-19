@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "geist/font";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Your App",
+  description: "Your app description",
+};
+
+const geistSans = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+});
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="ko" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className="min-h-dvh bg-background text-foreground antialiased">
+        {children}
+      </body>
+    </html>
+  );
+}
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  darkMode: ["class"],
+  content: [
+    "./app/**/*.{ts,tsx}",
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
+  ],
+  theme: {
+    extend: {
+      fontFamily: {
+        // 폰트 CSS 변수를 Tailwind 패밀리로 매핑
+        sans: ["var(--font-geist)", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "SFMono-Regular"],
+      },
+      // shadcn/ui 등과 호환되는 CSS 변수 기반 컬러 스킴(선택)
+      colors: {
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+      },
+    },
+  },
+  plugins: [],
+};
+export default config;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 테마 변수 (선택): shadcn/ui 및 다크모드 호환 */
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+}
+
+.dark {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+}
+
+/* Tailwind의 font-sans, font-mono가 Geist 변수를 사용하도록 설정됨 */
+html {
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+body {
+  @apply font-sans;
+}
